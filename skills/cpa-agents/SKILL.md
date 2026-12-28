@@ -1,7 +1,7 @@
 # CPA Agents for OpenClaw
 
-**Skill version:** 2.1.0  
-**Requires:** `cpa-agents@0.4.1` exactly
+**Skill version:** 2.2.0  
+**Requires:** `cpa-agents@0.5.0` exactly
 
 Use concurrent process algebra for multi-agent orchestration in OpenClaw: parallel execution,
 branch-fix loops, model fan-out, retries, fallbacks, rollback sagas, and session-tree introspection.
@@ -20,13 +20,13 @@ This skill can change the current workspace and can send task text to more than 
 
 ### 1) Install library
 
-Install the reviewed package exactly. Do not use `npm install cpa-agents` or a range such as `^0.4.1`.
+Install the reviewed package exactly. Do not use `npm install cpa-agents` or a range such as `^0.5.0`.
 
 ```bash
-npm install cpa-agents@0.4.1 --save-exact
+npm install cpa-agents@0.5.0 --save-exact
 ```
 
-Commit `package-lock.json` and install from it with `npm ci`. The code that runs is that npm package, not this markdown file. After publish, pin the npm integrity hash from `npm view cpa-agents@0.4.1 dist.integrity`.
+Commit `package-lock.json` and install from it with `npm ci`. The code that runs is that npm package, not this markdown file. After publish, pin the npm integrity hash from `npm view cpa-agents@0.5.0 dist.integrity`.
 
 ### 2) Create skill entrypoint
 
@@ -39,7 +39,7 @@ export default createOpenClawSkill();
 The skill object exposes:
 
 - `name` — `"cpa-agents"`
-- `version` — library version from the installed package (`0.4.1`; distinct from this skill doc **2.1.0**)
+- `version` — library version from the installed package (`0.5.0`; distinct from this skill doc **2.1.0**)
 - `skillMd` — embedded markdown reference
 - `handleCommand(command, args, openclawCtx)` — runs CPA workflows
 
@@ -216,6 +216,8 @@ import { sessionTreeToMarkdown } from "cpa-agents/adapters/openclaw";
 
 const md = sessionTreeToMarkdown(result.sessionTree);
 ```
+
+For a Mermaid diagram, use `sessionTreeToMermaid(result.sessionTree)` from `cpa-agents` or `cpa-agents/adapters/openclaw`.
 
 ---
 

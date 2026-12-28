@@ -13,7 +13,7 @@ import {
 import { type AgentCall, agentProcess, fanOut } from "../agent.js";
 import { invertible, or, retryWithBackoff, saga, timeout } from "../operators.js";
 import { Scheduler, type SchedulerResult } from "../scheduler.js";
-import { sessionTreeToMarkdown } from "../session-tree.js";
+import { sessionTreeToMarkdown, sessionTreeToMermaid } from "../session-tree.js";
 import { VERSION } from "../version.js";
 
 export interface PiAgentRuntime {
@@ -239,6 +239,7 @@ export function createPiCpaExtension() {
           return {
             tree,
             markdown: sessionTreeToMarkdown(tree),
+            mermaid: sessionTreeToMermaid(tree),
           };
         },
       },

@@ -72,7 +72,7 @@ export {
   JsonlTraceSink,
 } from "./jsonl.js";
 
-export { sessionTreeToMarkdown } from "./session-tree.js";
+export { sessionTreeToMarkdown, sessionTreeToMermaid } from "./session-tree.js";
 
 // Fork algebra (relational layer)
 export {
