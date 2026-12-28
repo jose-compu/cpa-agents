@@ -243,6 +243,19 @@ for (const node of result.sessionTree) {
 }
 ```
 
+### Mermaid diagrams
+
+`sessionTreeToMermaid` renders a session tree as a `flowchart TD` diagram.
+Process nodes are green when done, red on error, and blue while running.
+Dashed edges show branch choices and fixes. The Pi `cpa:tree` command also returns this diagram as `mermaid`.
+
+```typescript
+import { sessionTreeToMermaid } from "cpa-agents";
+
+const diagram = sessionTreeToMermaid(result.sessionTree);
+console.log("```mermaid\n" + diagram + "```");
+```
+
 ## Development
 
 ```bash
